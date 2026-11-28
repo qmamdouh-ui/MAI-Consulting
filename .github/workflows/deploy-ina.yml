@@ -1,0 +1,39 @@
+name: Deploy Ina
+
+# Keeps Ina's service identical to this repo: any change to her prompt, knowledge base or service code
+# (and to the KB in assets/chat.js) is tested and deployed. Needs two repository secrets, set once:
+#   CLOUDFLARE_API_TOKEN   (Workers Scripts: Edit, Workers KV Storage: Edit)
+#   CLOUDFLARE_ACCOUNT_ID
+# The Worker's own secrets (ANTHROPIC_API_KEY, LOG_TOKEN, GITHUB_TOKEN, TEST_TOKEN) are set once with
+# `wrangler secret put` and survive every deploy. See ina/README.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ina/**"
+      - "assets/chat.js"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ina/worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate knowledge from the KB and bundle the prompt
+        run: node gen-knowledge.mjs && node build.mjs
+      - name: Test
+        run: node test.mjs
+      - name: Deploy
+        if: env.HAS_TOKEN == 'true'
+        run: npx --yes wrangler@4 deploy
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
