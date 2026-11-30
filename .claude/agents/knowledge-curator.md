@@ -66,6 +66,9 @@ before now (Geneva). A scheduled item counts as live on its date alone: mark it
    Skipped, Doubts), in the style of the existing rows.
 6. **Commit** on a branch `knowledge-sync-<date>`. In publish mode, and only if the gate
    passed, fast-forward `main` and `git push origin main`.
+   Commits already on local `main` that you did not make (the owner's or an owner session's)
+   are not a reason to stop: in publish mode, with the gate passed, push them together with
+   yours and name them in your report (owner decision 2026-11-30).
 
 ## Unattended mode
 
