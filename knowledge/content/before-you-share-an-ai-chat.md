@@ -11,8 +11,8 @@ series: work-with-ai
 series_order: 16
 tags: [sharing, privacy, claude, gemini, settings]
 related: [ten-minutes-to-see-what-your-ai-remembers-about-you, what-personal-data-means-once-a-prompt-leaves-the-building, your-teams-ai-already-has-settings]
-linkedin_url: ''
-source_ref: 'AI Tips edition 46, brief l2-before-you-share-a-chat (state/personal/published.jsonl, scheduled 2026-12-01 08:30, https://www.linkedin.com/article/edit/7519360285233618944/, an edit URL, so linkedin_url is left empty); draft content/personal/drafts/before-you-share-an-ai-chat.md, verified 2026-11-28; live on schedule date only (DATE-INFERRED)'
+linkedin_url: https://www.linkedin.com/pulse/before-you-share-ai-chat-know-who-can-open-link-mamdouh-alqudsi-n7z7e/
+source_ref: 'AI Tips edition 46, brief l2-before-you-share-a-chat (state/personal/published.jsonl line 60, status published, "LinkedIn Published list shows it published 2026-12-01"; first brought 2026-12-02 on its schedule date alone); draft content/personal/drafts/before-you-share-an-ai-chat.md, verified 2026-11-28'
 featured: false
 ---
 
